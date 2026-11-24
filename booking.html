@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="احجز موعدك الآن في 32 Dental Clinic - د. كريم رضوان عبر واتساب مباشرة." />
+  <title>حجز موعد | 32 Dental Clinic - د. كريم رضوان</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">
+        <div class="logo-badge">32</div>
+        <div>
+          32 Dental Clinic
+          <span>د. كريم رضوان لطب وتجميل الأسنان</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="services.html">الخدمات</a></li>
+        <li><a href="cases.html">قبل وبعد</a></li>
+        <li><a href="doctors.html">الفريق الطبي</a></li>
+        <li><a href="calculator.html">المساعد الذكي</a></li>
+        <li><a href="blog.html">المدونة الطبية</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="تغيير المظهر">🌙</button>
+        <a href="booking.html" class="btn btn-primary">احجز موعدك</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <span class="section-tag">حجز سريع ومؤكد</span>
+        <h1>احجز موعدك في 32 Dental Clinic</h1>
+        <p>املأ بياناتك بدقة وسيتم إرسال طلب الحجز فوراً ومنسقاً عبر واتساب لتأكيد ميعادك في دقائق.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="container booking-layout">
+        <div class="card booking-form-card">
+          <h2>بيانات المريض وتفاصيل الموعد</h2>
+          <p>جميع الحقول مصممة لتسهيل تجهيز ملفك الطبي قبل وصولك للعيادة.</p>
+
+          <form id="fullBookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">الاسم بالكامل *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="مثال: أحمد محمد علي" required />
+              </div>
+              <div class="form-group">
+                <label for="phoneNumber">رقم الموبايل (يفضل واتساب) *</label>
+                <input type="tel" id="phoneNumber" class="form-control" placeholder="01xxxxxxxxx" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientAge">السن (تقريبي)</label>
+                <input type="number" id="patientAge" class="form-control" placeholder="مثال: 28" min="3" max="99" />
+              </div>
+              <div class="form-group">
+                <label for="visitType">نوع الزيارة *</label>
+                <select id="visitType" class="form-control">
+                  <option value="زيارة أولى (كشف جديد)">زيارة أولى (كشف جديد)</option>
+                  <option value="متابعة جلسة علاجية">متابعة جلسة علاجية</option>
+                  <option value="حالة طوارئ / ألم شديد">حالة طوارئ / ألم شديد</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="serviceType">التخصص / الخدمة المطلوبة *</label>
+                <select id="serviceType" class="form-control">
+                  <option value="كشف عام وتشخيص">كشف عام وتشخيص</option>
+                  <option value="تجميل الأسنان وابتسامة هوليود (فينيرز)">تجميل الأسنان وابتسامة هوليود (فينيرز)</option>
+                  <option value="زراعة الأسنان الفورية">زراعة الأسنان الفورية</option>
+                  <option value="علاج الجذور وحشو تجميلي">علاج الجذور وحشو تجميلي</option>
+                  <option value="تركيبات ثابتة (زيركون / إيماكس)">تركيبات ثابتة (زيركون / إيماكس)</option>
+                  <option value="تقويم الأسنان">تقويم الأسنان</option>
+                  <option value="تنظيف جير وتبييض بالليزر">تنظيف جير وتبييض بالليزر</option>
+                  <option value="طب أسنان الأطفال">طب أسنان الأطفال</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="doctorChoice">الطبيب المفضل</label>
+                <select id="doctorChoice" class="form-control">
+                  <option value="د. كريم رضوان (مدير المركز)">د. كريم رضوان (مدير المركز)</option>
+                  <option value="أخصائي علاج الجذور والتحفظي">أخصائي علاج الجذور والتحفظي</option>
+                  <option value="أخصائي التقويم وأسنان الأطفال">أخصائي التقويم وأسنان الأطفال</option>
+                  <option value="أول طبيب متاح حسب التخصص">أول طبيب متاح حسب التخصص</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookingDate">اليوم المفضل للحجز *</label>
+                <input type="date" id="bookingDate" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label>الفترة المناسبة (مواعيد العيادة 4 م - 10 م) *</label>
+                <div class="radio-cards" id="timeSlotGroup">
+                  <label class="radio-card selected">
+                    <input type="radio" name="timeSlot" value="من 4:00 م إلى 6:00 م" checked />
+                    4 م - 6 م
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="timeSlot" value="من 6:00 م إلى 8:00 م" />
+                    6 م - 8 م
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="timeSlot" value="من 8:00 م إلى 10:00 م" />
+                    8 م - 10 م
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="medicalNotes">وصف الشكوى أو ملاحظات إضافية (اختياري)</label>
+              <textarea id="medicalNotes" rows="3" class="form-control" placeholder="اكتب أي تفاصيل تحب الدكتور يعرفها قبل الكشف..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg">
+              تأكيد وإرسال البيانات عبر واتساب مباشرة 💬
+            </button>
+          </form>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-header">
+            <strong>معاينة رسالة الحجز الفورية</strong>
+            <span class="live-badge">مباشر</span>
+          </div>
+          <p>ده الشكل المنسق اللي هيوصل على واتساب العيادة بمجرد الضغط على زرار التأكيد:</p>
+
+          <div class="wa-bubble" id="liveMessagePreview"></div>
+
+          <div class="preview-footer-info">
+            <div>📍 <strong>العنوان:</strong> 6 أكتوبر - الحي الأول، شارع المركزي</div>
+            <div>🕒 <strong>أيام العمل:</strong> السبت - الخميس (الجمعة إجازة)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">32 Dental Clinic</div>
+          <p>المركز المتكامل لطب وتجميل وزراعة الأسنان بقيادة د. كريم رضوان في 6 أكتوبر.</p>
+        </div>
+        <div>
+          <div class="footer-title">روابط سريعة</div>
+          <ul class="footer-links">
+            <li><a href="services.html">الخدمات والتخصصات</a></li>
+            <li><a href="cases.html">نتائج قبل وبعد</a></li>
+            <li><a href="doctors.html">الفريق الطبي</a></li>
+            <li><a href="calculator.html">المساعد الذكي</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">تواصل معنا</div>
+          <ul class="footer-links">
+            <li>📍 6 أكتوبر - الحي الأول، شارع المركزي</li>
+            <li>🕒 السبت - الخميس (4 م : 10 م)</li>
+            <li>📞 تليفون العيادة: 01012340916</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">© 2026 جميع الحقوق محفوظة لـ 32 Dental Clinic - د. كريم رضوان</div>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float" aria-label="تواصل عبر واتساب"><span>واتساب العيادة</span> 💬</a>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
