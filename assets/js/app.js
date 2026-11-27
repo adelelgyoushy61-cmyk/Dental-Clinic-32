@@ -2,17 +2,15 @@ const CLINIC_CONFIG = {
   name: "Dental Clinic 32",
   doctor: "د. كريم رضوان",
   displayPhone: "01015248015",
-  whatsappNumber: "201015248015",
+  whatsappNumber: "201015248015",  
   address: "6 أكتوبر - الحي الأول، شارع المركزي",
   hours: "السبت إلى الخميس: 4:00 عصراً - 10:00 مساءً"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   initSplashScreen();
-  initStatsCounter();
+  initStatsCounter(); 
   initScrollReveal();
-  initSmoothScroll();
-  initSplashScreen();
   initTheme();
   initMobileNav();
   highlightActiveNav();
@@ -24,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initServicesFaq();
   initBlogModal();
 });
-
 // 1. Floating WhatsApp Sync
 function syncFloatingWhatsApp() {
   const floatBtn = document.querySelector(".wa-float");
@@ -32,8 +29,6 @@ function syncFloatingWhatsApp() {
 
   const defaultMsg = `مساء الخير ${CLINIC_CONFIG.name} 👋\nأرغب في الاستفسار وحجز موعد.`;
   floatBtn.href = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(defaultMsg)}`;
-  floatBtn.target = "_blank";
-  floatBtn.rel = "noopener noreferrer";
 
   const waSvgIcon = `
     <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -46,7 +41,7 @@ function syncFloatingWhatsApp() {
 
 function sendDirectWhatsApp(messageText) {
   const url = `https://wa.me/${CLINIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.location.href = url;
 }
 
 // 2. Dark / Light Theme Persistence
@@ -68,35 +63,18 @@ function initTheme() {
   }
 }
 
-// 3. Mobile Navigation (مع إغلاق عند الضغط بالخارج أو زر Escape)
+// 3. Mobile Navigation
 function initMobileNav() {
   const mobileToggle = document.getElementById("mobileToggle");
   const navLinks = document.getElementById("navLinks");
   if (!mobileToggle || !navLinks) return;
 
-  const closeMenu = () => {
-    navLinks.classList.remove("active");
-    mobileToggle.setAttribute("aria-expanded", "false");
-  };
-
-  mobileToggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isOpen = navLinks.classList.toggle("active");
-    mobileToggle.setAttribute("aria-expanded", String(isOpen));
+  mobileToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
   });
 
   navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeMenu();
+    link.addEventListener("click", () => navLinks.classList.remove("active"));
   });
 }
 
@@ -106,7 +84,6 @@ function highlightActiveNav() {
   document.querySelectorAll(".nav-links a").forEach((link) => {
     if (link.getAttribute("href") === currentPage) {
       link.classList.add("active");
-      link.setAttribute("aria-current", "page");
     }
   });
 }
@@ -130,14 +107,6 @@ function initBookingPage() {
   const form = document.getElementById("fullBookingForm");
   if (!form) return;
 
-  const notesInput = document.getElementById("medicalNotes");
-if (notesInput) {
-  notesInput.addEventListener("input", () => {
-    notesInput.style.height = "auto";
-    notesInput.style.height = `${Math.min(notesInput.scrollHeight, 260)}px`;
-  });
-}
-
   const previewEl = document.getElementById("liveMessagePreview");
   const dateInput = document.getElementById("bookingDate");
 
@@ -151,7 +120,7 @@ if (notesInput) {
 
   if (savedService) {
     const serviceSelect = document.getElementById("serviceType");
-    for (const opt of serviceSelect.options) {
+    for (let opt of serviceSelect.options) {
       if (opt.value.includes(savedService) || savedService.includes(opt.value)) {
         serviceSelect.value = opt.value;
         break;
@@ -162,7 +131,7 @@ if (notesInput) {
 
   if (savedDoctor) {
     const docSelect = document.getElementById("doctorChoice");
-    for (const opt of docSelect.options) {
+    for (let opt of docSelect.options) {
       if (opt.value.includes(savedDoctor)) {
         docSelect.value = opt.value;
         break;
@@ -198,7 +167,7 @@ if (notesInput) {
 
     let dayLabel = dateVal;
     if (dateVal) {
-      const d = new Date(`${dateVal}T00:00:00`);
+      const d = new Date(dateVal);
       const arDay = d.toLocaleDateString("ar-EG", { weekday: "long" });
       dayLabel = `${arDay} (${dateVal})`;
     }
@@ -405,22 +374,18 @@ function initBlogModal() {
   });
 }
 
-// 11. Fast Session-Once Splash Screen (LCP Friendly)
+
+// 11. Smooth Cross-Dissolve Splash Screen -> Main Page
 function initSplashScreen() {
   const splash = document.getElementById("splashScreen");
   if (!splash) return;
 
-  // تخطي السبلاش لو الزائر فتحها بالفعل في نفس الجلسة لتسريع التصفح و LCP
-  if (sessionStorage.getItem("32dental_splashed")) {
-    splash.remove();
-    return;
-  }
-
-  sessionStorage.setItem("32dental_splashed", "1");
+  // إخفاء محتوى الصفحة مبدئياً عشان يظهر بتلاشي ناعم مع اختفاء السبلاش
   document.body.classList.add("has-splash");
 
   setTimeout(() => {
     splash.classList.add("hidden");
+    // بدء تلاشي وظهور الصفحة الرئيسية بالتزامن مع اختفاء السبلاش
     requestAnimationFrame(() => {
       document.body.classList.add("site-revealed");
     });
@@ -428,8 +393,8 @@ function initSplashScreen() {
     setTimeout(() => {
       splash.remove();
       document.body.classList.remove("has-splash", "site-revealed");
-    }, 650);
-  }, 950);
+    }, 1200);
+  }, 2100);
 }
 
 // 12. Staggered Scroll Reveal Across All Pages
@@ -438,7 +403,7 @@ function initScrollReveal() {
     ".section-header, .card, .service-detail-card, .case-card, .team-member-card, .lead-doctor-card, .blog-card, .cta-banner, .faq-item, .wizard-box"
   );
 
-  if (!targets.length || !("IntersectionObserver" in window)) return;
+  if (!targets.length) return;
 
   targets.forEach((el) => el.classList.add("reveal-item"));
 
@@ -447,7 +412,7 @@ function initScrollReveal() {
       let batchIndex = 0;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const delay = batchIndex * 90;
+          const delay = batchIndex * 110; // فرق 110ms بين كل كارت واللي جنبه
           setTimeout(() => {
             entry.target.classList.add("is-visible");
           }, delay);
@@ -457,8 +422,8 @@ function initScrollReveal() {
       });
     },
     {
-      threshold: 0.1,
-      rootMargin: "0px 0px -30px 0px"
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px"
     }
   );
 
@@ -470,8 +435,8 @@ function initStatsCounter() {
   const statElements = document.querySelectorAll(".hero-stats .stat-item h3");
   if (!statElements.length) return;
 
-  const isSplashing = Boolean(document.getElementById("splashScreen")) && !sessionStorage.getItem("32dental_splashed");
-  const startDelay = isSplashing ? 1100 : 200;
+  const hasSplash = Boolean(document.getElementById("splashScreen"));
+  const startDelay = hasSplash ? 2250 : 250; // يبدأ العد أول ما السبلاش سكرين تتلاشى
 
   const animateValue = (el, target, decimals, prefix, suffix, duration) => {
     let startTime = null;
@@ -479,6 +444,7 @@ function initStatsCounter() {
     const step = (timestamp) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
+      // Ease-out cubic لحركة عد ناعمة بتبطأ في الآخر
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = eased * target;
 
@@ -506,43 +472,11 @@ function initStatsCounter() {
     const suffix = match[3];
     const decimals = match[2].includes(".") ? match[2].split(".")[1].length : 0;
 
+    // تصفير الرقم في البداية
     el.textContent = `${prefix}${decimals > 0 ? (0).toFixed(decimals) : 0}${suffix}`;
 
     setTimeout(() => {
-      animateValue(el, target, decimals, prefix, suffix, 1400);
+      animateValue(el, target, decimals, prefix, suffix, 1600);
     }, startDelay);
   });
-}
-
-// 14. Smooth & Controlled Scroll (Lenis)
-function initSmoothScroll() {
-  // التاتش في الموبايل أصلاً ناعم طبيعي، فنطبقه على الديسكتوب واللابتوب بس
-  if (typeof Lenis === "undefined" || window.matchMedia("(pointer: coarse)").matches) {
-    return;
-  }
-
-  const lenis = new Lenis({
-    lerp: 0.075,          // درجة النعومة والتباطؤ (كل ما الرقم يقل من 0.1 يبقى أنعم وأهدى)
-    wheelMultiplier: 0.72, // بيهدّي سرعة عجلة الماوس والتاتش باد بنسبة ~28% عشان الصفحة ما تجريش
-    smoothWheel: true
-  });
-
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-
-  // إيقاف السكرول الخلفي لو مودال المقالات في المدونة مفتوح
-  const modal = document.getElementById("articleModal");
-  if (modal) {
-    const observer = new MutationObserver(() => {
-      if (modal.classList.contains("open")) {
-        lenis.stop();
-      } else {
-        lenis.start();
-      }
-    });
-    observer.observe(modal, { attributes: true, attributeFilter: ["class"] });
-  }
 }
