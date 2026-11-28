@@ -6,8 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description"
         content="32 Dental Clinic - د. كريم رضوان | المركز المتكامل لطب وتجميل وزراعة الأسنان في الحي الأول، 6 أكتوبر." />
-    <title>32 Dental Clinic | د. كريم رضوان - الصفحة الرئيسية</title>
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <title> Dental Clinic 32 | د. كريم رضوان - الصفحة الرئيسية</title>
+      <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 
 <body>
@@ -15,7 +17,6 @@
 <!-- Splash Screen Intro -->
   <div class="splash-screen" id="splashScreen" aria-hidden="true">
     <div class="splash-content">
-      <div class="splash-emblem">32</div>
       <div class="splash-title"> Dental Clinic 32</div>
       <div class="splash-subtitle">د. كريم رضوان لطب وتجميل وزراعة الأسنان</div>
       <div class="splash-loader">
@@ -24,40 +25,17 @@
     </div>
   </div>
 
-    <header>
-        <div class="container nav-wrapper">
-            <a href="index.html" class="logo">
-                <div>
-                    Dental Clinic 32
-                    <span>د. كريم رضوان لطب وتجميل الأسنان</span>
-                </div>
-            </a>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">الرئيسية</a></li>
-                <li><a href="services.html">الخدمات</a></li>
-                <li><a href="cases.html">قبل وبعد</a></li>
-                <li><a href="doctors.html">الفريق الطبي</a></li>
-                <li><a href="calculator.html">المساعد الذكي</a></li>
-                <li><a href="blog.html">المدونة الطبية</a></li>
-            </ul>
-
-            <div class="nav-actions">
-                <button class="theme-btn" id="themeToggle" aria-label="تغيير المظهر">🌙</button>
-                <a href="booking.html" class="btn btn-primary">احجز موعدك</a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">☰</button>
-            </div>
-        </div>
-    </header>
+        <div id="site-header"></div>
 
     <main>
         <section class="hero">
             <div class="container hero-grid">
                 <div>
-                    <div class="rating-pill">
+                    <!-- <div class="rating-pill">
                         <span>تقييم 5.0 على جوجل (أكثر من 81 مريض سعيد)</span>
                         <span class="stars">★★★★★</span>
-                    </div>
+                    </div> -->
+                    <div><span class="clinic-status-pill" data-open-status>جاري التحقق من حالة العيادة...</span></div>
                     <h1>ابتسامتك المثالية تبدأ في <span> Dental Clinic 32</span> بأحدث تقنيات طب الأسنان</h1>
 
 
@@ -84,7 +62,7 @@
 
                 <div class="hero-visual">
                     <div class="hero-card">
-                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+                        <img fetchpriority="high" decoding="async" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=75&fm=webp"
                             alt="مركز 32 Dental Clinic في 6 أكتوبر" />
                         <!-- <div class="floating-badge">
                             <div class="floating-icon">📍</div>
@@ -111,38 +89,87 @@
                         <div class="card-icon">✨</div>
                         <h3>تجميل الأسنان والفينيرز</h3>
                         <p>تصميم ابتسامة طبيعية متناسقة باستخدام عدسات الإيماكس وتبييض الأسنان بالليزر.</p>
-                        <a href="services.html#cosmetic" class="card-link">تفاصيل الخدمة ←</a>
+                        <a href="service-cosmetic.html" class="card-link">تفاصيل الخدمة ←</a>
                     </div>
 
                     <div class="card">
                         <div class="card-icon">🦷</div>
                         <h3>زراعة الأسنان الفورية</h3>
                         <p>أحدث أنظمة الغرسات السويسرية والألمانية لتعويض الأسنان المفقودة بأعلى دقة.</p>
-                        <a href="services.html#implants" class="card-link">تفاصيل الخدمة ←</a>
+                        <a href="service-implants.html" class="card-link">تفاصيل الخدمة ←</a>
                     </div>
 
                     <div class="card">
                         <div class="card-icon">🔬</div>
                         <h3>علاج الجذور والحشو</h3>
                         <p>علاج العصب في جلسة واحدة بأجهزة الروتاري وحشوات تجميلية مطابقة للون السن.</p>
-                        <a href="services.html#endo" class="card-link">تفاصيل الخدمة ←</a>
+                        <a href="service-endo.html" class="card-link">تفاصيل الخدمة ←</a>
                     </div>
 
                     <div class="card">
                         <div class="card-icon">🛡️</div>
                         <h3>التركيبات والتقويم</h3>
                         <p>تركيبات الزيركون عالية المتانة وأنظمة تقويم الأسنان الشفاف للكبار والأطفال.</p>
-                        <a href="services.html#ortho" class="card-link">تفاصيل الخدمة ←</a>
+                        <a href="service-ortho.html" class="card-link">تفاصيل الخدمة ←</a>
                     </div>
                 </div>
 
                 <div class="center-cta">
-                    <a href="services.html" class="btn btn-outline">استكشف جميع الخدمات والأسئلة الشائعة</a>
+                    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"><a href="services.html" class="btn btn-outline">استكشف جميع الخدمات</a><a href="prices.html" class="btn btn-primary">تصفح الأسعار التقريبية ←</a></div>
                 </div>
             </div>
         </section>
 
-        <section>
+        <section id="first-visit">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">زيارتك الأولى بدون قلق</span>
+                    <h2>إيه اللي هيحصل في الزيارة الأولى؟</h2>
+                    <p>عارفين إن زيارة طبيب الأسنان ممكن تسبب توتر لبعض الناس — عشان كده صممنا زيارتك الأولى تكون واضحة، هادئة، وبسيطة من أول دقيقة.</p>
+                </div>
+
+                <div class="first-visit-grid">
+          <div class="visit-step-card">
+            <div class="visit-step-head">
+              <span class="visit-step-num">الخطوة 01</span>
+              <span class="visit-step-icon" aria-hidden="true">👋</span>
+            </div>
+            <h3>استقبال هادئ بدون انتظار طويل</h3>
+            <p>بمجرد تأكيد موعدك على واتساب بنجهّز ملفك الطبي مسبقاً عشان تدخل الكشف في ميعادك بالظبط.</p>
+          </div>
+          <div class="visit-step-card">
+            <div class="visit-step-head">
+              <span class="visit-step-num">الخطوة 02</span>
+              <span class="visit-step-icon" aria-hidden="true">🔬</span>
+            </div>
+            <h3>فحص دقيق وأشعة رقمية بدون ألم</h3>
+            <p>بنفحص الأسنان واللثة بهدوء ونشرحلك الحالة بالتفصيل على الشاشة عشان تكون فاهم كل خطوة.</p>
+          </div>
+          <div class="visit-step-card">
+            <div class="visit-step-head">
+              <span class="visit-step-num">الخطوة 03</span>
+              <span class="visit-step-icon" aria-hidden="true">📋</span>
+            </div>
+            <h3>خطة علاج واضحة وتسعيرة شفافة</h3>
+            <p>بنعرضلك كل الخيارات المتاحة، عدد الجلسات المتوقع، والسعر النهائي قبل ما نبدأ أي إجراء.</p>
+          </div>
+          <div class="visit-step-card">
+            <div class="visit-step-head">
+              <span class="visit-step-num">الخطوة 04</span>
+              <span class="visit-step-icon" aria-hidden="true">🤝</span>
+            </div>
+            <h3>قرارك براحتك وبدون أي ضغط</h3>
+            <p>تقدر تبدأ العلاج في نفس اليوم أو تاخد وقتك وتفكر براحتك — راحتك النفسية أولويتنا الأولى.</p>
+          </div>
+                </div>
+
+                <div class="reassurance-note">
+                    💙 <strong>بتقلق من دكتور الأسنان؟</strong> بلّغنا في ملاحظات الحجز وهنخصصلك وقت إضافي وشرح هادئ لكل خطوة قبل ما نلمس أي حاجة.
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-alt">
             <div class="container">
                 <div class="cta-banner">
                     <div>
@@ -195,47 +222,10 @@
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <div class="footer-brand">32 Dental Clinic</div>
-                    <p>المركز المتكامل لطب وتجميل وزراعة الأسنان بقيادة د. كريم رضوان في 6 أكتوبر. نلتزم بأعلى معايير
-                        الجودة والتعقيم لابتسامة تدوم.</p>
-                </div>
+        <div id="site-footer"></div>
 
-                <div>
-                    <div class="footer-title">روابط سريعة</div>
-                    <ul class="footer-links">
-                        <li><a href="services.html">الخدمات والتخصصات</a></li>
-                        <li><a href="cases.html">نتائج قبل وبعد</a></li>
-                        <li><a href="doctors.html">الفريق الطبي</a></li>
-                        <li><a href="calculator.html">المساعد الذكي للمريض</a></li>
-                        <li><a href="booking.html">حجز موعد</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <div class="footer-title">تواصل معنا</div>
-                    <ul class="footer-links">
-                        <li>📍 6 أكتوبر - الحي الأول، شارع المركزي</li>
-                        <li>🕒 السبت - الخميس (4 م : 10 م)</li>
-                        <li>📞 تليفون العيادة: 01012340916</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-copy">
-                © 2026 جميع الحقوق محفوظة لـ 32 Dental Clinic - د. كريم رضوان
-            </div>
-        </div>
-    </footer>
-
-    <a href="#" class="wa-float" aria-label="تواصل عبر واتساب">
-        <span>واتساب العيادة</span> 💬
-    </a>
-
-    <script src="assets/js/app.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>

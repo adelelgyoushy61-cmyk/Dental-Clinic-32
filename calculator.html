@@ -5,40 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="المساعد الذكي للتشخيص المبدئي في 32 Dental Clinic - اكتشف خطة علاجك في 30 ثانية." />
   <title>المساعد الذكي للتشخيص | 32 Dental Clinic</title>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body>
 
-  <header>
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">
-        
-        <div>
-          32 Dental Clinic
-          <span>د. كريم رضوان لطب وتجميل الأسنان</span>
-        </div>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="services.html">الخدمات</a></li>
-        <li><a href="cases.html">قبل وبعد</a></li>
-        <li><a href="doctors.html">الفريق الطبي</a></li>
-        <li><a href="calculator.html">المساعد الذكي</a></li>
-        <li><a href="blog.html">المدونة الطبية</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" aria-label="تغيير المظهر">🌙</button>
-        <a href="booking.html" class="btn btn-primary">احجز موعدك</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">☰</button>
-      </div>
-    </div>
-  </header>
+      <div id="site-header"></div>
 
   <main>
     <div class="page-banner">
       <div class="container">
         <span class="section-tag">أداة تفاعلية للمريض</span>
-        <h1>المساعد الذكي لاختيار خطة العلاج المناسبة</h1>
+        <h1>مساعد الأعراض والترشيح المبدئي للعلاج</h1>
         <p>جاوب على 3 أسئلة سريعة وهنحددلك التخصص المناسب لحالتك وعدد الجلسات المتوقع قبل زيارة العيادة.</p>
       </div>
     </div>
@@ -104,9 +83,17 @@
           </div>
 
           <div class="result-box" id="resultBox">
-            <span class="section-tag">النتيجة المقترحة لحالتك</span>
+            <span class="section-tag">ترشيح مبدئي استرشادي</span>
             <h2 id="resTitle"></h2>
             <p id="resDesc"></p>
+
+            <div class="result-urgent-box" id="resUrgentBox">
+              <div>
+                <strong style="color:#b91c1c;">🚨 بما إن في ألم حالي:</strong>
+                <span style="display:block;font-size:0.88rem;color:var(--text-secondary);">يمكنك التواصل مباشرة على واتساب الطوارئ لحجز أقرب كشف مستعجل اليوم.</span>
+              </div>
+              <a href="#" class="btn btn-emergency" data-emergency-wa>تواصل طوارئ فوراً ←</a>
+            </div>
 
             <div class="result-meta-grid">
               <div>
@@ -117,11 +104,31 @@
                 <strong class="meta-label">المدة / الجلسات المتوقعة:</strong>
                 <div id="resSessions" class="meta-bold"></div>
               </div>
+              <div>
+                <strong class="meta-label">التكلفة التقريبية:</strong>
+                <div id="resPrice" class="meta-highlight"></div>
+              </div>
+              <div>
+                <strong class="meta-label">أولوية الحالة:</strong>
+                <div id="resUrgency" class="meta-bold"></div>
+              </div>
+            </div>
+
+            <div class="result-steps-box">
+              <h4>الخطوات المتوقعة في العيادة:</h4>
+              <ul id="resStepsList"></ul>
+            </div>
+
+            <div class="medical-disclaimer-box">
+              ⚠️ <strong>تنبيه طبي مهم:</strong> هذه النتيجة <strong>ترشيح مبدئي استرشادي فقط وليست تشخيصاً طبياً</strong>. التشخيص الدقيق، خطة العلاج المناسبة، والسعر النهائي يتم تحديدهما بعد الكشف السريري والأشعة داخل العيادة.
             </div>
 
             <div class="result-actions">
               <a href="booking.html" id="proceedBookBtn" class="btn btn-primary">
                 احجز الموعد ده على واتساب الآن ←
+              </a>
+              <a href="services.html" id="resServicePageBtn" class="btn btn-outline">
+                تفاصيل الخدمة والأسعار
               </a>
               <button type="button" id="resetWizardBtn" class="btn btn-outline">إعادة الاختبار</button>
             </div>
@@ -131,37 +138,9 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">32 Dental Clinic</div>
-          <p>المركز المتكامل لطب وتجميل وزراعة الأسنان بقيادة د. كريم رضوان في 6 أكتوبر.</p>
-        </div>
-        <div>
-          <div class="footer-title">روابط سريعة</div>
-          <ul class="footer-links">
-            <li><a href="services.html">الخدمات والتخصصات</a></li>
-            <li><a href="cases.html">نتائج قبل وبعد</a></li>
-            <li><a href="doctors.html">الفريق الطبي</a></li>
-            <li><a href="booking.html">حجز موعد</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-title">تواصل معنا</div>
-          <ul class="footer-links">
-            <li>📍 6 أكتوبر - الحي الأول، شارع المركزي</li>
-            <li>🕒 السبت - الخميس (4 م : 10 م)</li>
-            <li>📞 تليفون العيادة: 01012340916</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-copy">© 2026 جميع الحقوق محفوظة لـ 32 Dental Clinic - د. كريم رضوان</div>
-    </div>
-  </footer>
+      <div id="site-footer"></div>
 
-  <a href="#" class="wa-float" aria-label="تواصل عبر واتساب"><span>واتساب العيادة</span> 💬</a>
-
+  <script src="assets/js/layout.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

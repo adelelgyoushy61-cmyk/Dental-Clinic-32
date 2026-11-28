@@ -5,34 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="احجز موعدك الآن في 32 Dental Clinic - د. كريم رضوان عبر واتساب مباشرة." />
   <title>حجز موعد | 32 Dental Clinic - د. كريم رضوان</title>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body>
 
-  <header>
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">
-       
-        <div>
-          32 Dental Clinic
-          <span>د. كريم رضوان لطب وتجميل الأسنان</span>
-        </div>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="services.html">الخدمات</a></li>
-        <li><a href="cases.html">قبل وبعد</a></li>
-        <li><a href="doctors.html">الفريق الطبي</a></li>
-        <li><a href="calculator.html">المساعد الذكي</a></li>
-        <li><a href="blog.html">المدونة الطبية</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" aria-label="تغيير المظهر">🌙</button>
-        <a href="booking.html" class="btn btn-primary">احجز موعدك</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">☰</button>
-      </div>
-    </div>
-  </header>
+      <div id="site-header"></div>
 
   <main>
     <div class="page-banner">
@@ -49,7 +28,20 @@
           <h2>بيانات المريض وتفاصيل الموعد</h2>
           <p>جميع الحقول مصممة لتسهيل تجهيز ملفك الطبي قبل وصولك للعيادة.</p>
 
-          <form id="fullBookingForm">
+          <div class="emergency-strip">
+            <div>
+              <strong>🚨 عندك ألم شديد أو حالة طوارئ دلوقتي؟</strong>
+              <span>لا تنتظر — تواصل معنا فوراً على واتساب الطوارئ لتحديد أقرب موعد اليوم.</span>
+            </div>
+            <a href="#" class="btn btn-emergency" data-emergency-wa>تواصل طوارئ الآن ←</a>
+          </div>
+
+          <div class="returning-patient-banner" id="returningPatientBanner">
+            <span>👋 أهلاً بعودتك يا <strong id="returningPatientName"></strong>! تم استرجاع بياناتك المحفوظة تلقائياً.</span>
+            <button type="button" class="clear-saved-btn" id="clearSavedPatientBtn">مسح بياناتي المحفوظة</button>
+          </div>
+
+          <form id="fullBookingForm" novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="fullName">الاسم بالكامل *</label>
@@ -57,7 +49,8 @@
               </div>
               <div class="form-group">
                 <label for="phoneNumber">رقم الموبايل (يفضل واتساب) *</label>
-                <input type="tel" id="phoneNumber" class="form-control" placeholder="01xxxxxxxxx" required />
+                <input type="tel" id="phoneNumber" class="form-control" placeholder="01xxxxxxxxx" inputmode="tel" maxlength="15" autocomplete="tel" required />
+                <div class="field-feedback" id="phoneFeedback"></div>
               </div>
             </div>
 
@@ -104,8 +97,9 @@
 
             <div class="form-row">
               <div class="form-group">
-                <label for="bookingDate">اليوم المفضل للحجز *</label>
+                <label for="bookingDate">اليوم المفضل للحجز (السبت - الخميس) *</label>
                 <input type="date" id="bookingDate" class="form-control" required />
+                <div class="field-feedback" id="dateFeedback"></div>
               </div>
 
               <div class="form-group">
@@ -143,50 +137,24 @@
             <strong>معاينة رسالة الحجز الفورية</strong>
             <span class="live-badge">مباشر</span>
           </div>
-          <p>ده الشكل المنسق اللي هيوصل على واتساب العيادة بمجرد الضغط على زرار التأكيد:</p>
+
 
           <div class="wa-bubble" id="liveMessagePreview"></div>
 
           <div class="preview-footer-info">
             <div>📍 <strong>العنوان:</strong> 6 أكتوبر - الحي الأول، شارع المركزي</div>
-            <div>🕒 <strong>أيام العمل:</strong> السبت - الخميس (الجمعة إجازة)</div>
+            <div>🕒 <strong>أيام العمل:</strong> السبت - الخميس (4 م - 10 م) • الجمعة إجازة</div>
+            <div style="margin-top:8px;"><span class="clinic-status-pill" data-open-status style="margin-bottom:0;"></span></div>
+            <div style="margin-top:10px;"><a href="contact.html" class="footer-directions-btn" data-maps-directions>🗺️ افتح الاتجاهات على خرائط جوجل</a></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">32 Dental Clinic</div>
-          <p>المركز المتكامل لطب وتجميل وزراعة الأسنان بقيادة د. كريم رضوان في 6 أكتوبر.</p>
-        </div>
-        <div>
-          <div class="footer-title">روابط سريعة</div>
-          <ul class="footer-links">
-            <li><a href="services.html">الخدمات والتخصصات</a></li>
-            <li><a href="cases.html">نتائج قبل وبعد</a></li>
-            <li><a href="doctors.html">الفريق الطبي</a></li>
-            <li><a href="calculator.html">المساعد الذكي</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-title">تواصل معنا</div>
-          <ul class="footer-links">
-            <li>📍 6 أكتوبر - الحي الأول، شارع المركزي</li>
-            <li>🕒 السبت - الخميس (4 م : 10 م)</li>
-            <li>📞 تليفون العيادة: 01012340916</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-copy">© 2026 جميع الحقوق محفوظة لـ 32 Dental Clinic - د. كريم رضوان</div>
-    </div>
-  </footer>
+      <div id="site-footer"></div>
 
-  <a href="#" class="wa-float" aria-label="تواصل عبر واتساب"><span>واتساب العيادة</span> 💬</a>
-
+  <script src="assets/js/layout.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
